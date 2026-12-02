@@ -97,6 +97,24 @@ Les données (`data/` : base SQLite, modèle, artefacts SHAP) ne sont pas versio
 └── docs/                        # journal technique, guide Power BI, figures
 ```
 
+## Outils
+
+| Outil | Usage |
+|---|---|
+| Python 3.12, Jupyter | langage, notebooks |
+| API Riot Games (Account-V1, Match-V5, Spectator-V5), Data Dragon | données de parties, partie en cours, noms des champions |
+| requests, python-dotenv | client HTTP, clés API chargées depuis `.env` |
+| SQLite | stockage brut des parties, dédoublonnage, collecte reprenable |
+| pandas, NumPy | construction du dataset |
+| scikit-learn | découpage train/validation/test par partie, métriques, courbe de calibration |
+| XGBoost | modèle de prédiction de victoire, variables catégorielles natives |
+| SHAP | importance globale et interactions champion × fait |
+| Matplotlib | figures |
+| joblib | sérialisation du modèle |
+| API Claude d'Anthropic (`anthropic`) | rédaction du plan de jeu |
+| Power BI Desktop | exploration visuelle du dataset exporté |
+| pytest, GitHub Actions | tests et intégration continue |
+
 ## Limites
 
 - Les classements reflètent des **corrélations** apprises sur de la solo queue EUW, pas des effets causaux. Certains indicateurs de lane (`maxLevelLeadLaneOpponent`) restent en partie des conséquences d'une lane qui se passe bien.

@@ -99,6 +99,24 @@ The data (`data/`: SQLite database, model, SHAP artefacts) is not versioned. To 
 └── docs/                        # technical log, Power BI guide, figures
 ```
 
+## Stack
+
+| Tool | Used for |
+|---|---|
+| Python 3.12, Jupyter | language, notebooks |
+| Riot Games API (Account-V1, Match-V5, Spectator-V5), Data Dragon | match data, live game lookup, champion names |
+| requests, python-dotenv | HTTP client, API keys loaded from `.env` |
+| SQLite | raw match storage, deduplication, resumable collection |
+| pandas, NumPy | dataset construction |
+| scikit-learn | grouped train/validation/test split, metrics, calibration curve |
+| XGBoost | win prediction model with native categorical features |
+| SHAP | global importance and champion × fact interactions |
+| Matplotlib | figures |
+| joblib | model serialisation |
+| Anthropic Claude API (`anthropic`) | writing the game plan |
+| Power BI Desktop | visual exploration of the exported dataset |
+| pytest, GitHub Actions | tests and continuous integration |
+
 ## Limitations
 
 - The rankings reflect **correlations** learned on EUW solo queue, not causal effects. Some lane indicators (`maxLevelLeadLaneOpponent`) are still partly consequences of a lane going well.
